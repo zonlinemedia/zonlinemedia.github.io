@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;background:#17100d;color:#fff7e8;font:16px/1.7 Alexandria,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px 28px;text-align:center}
 h1{font-size:clamp(20px,5.4vw,28px);line-height:1.5;font-weight:700;margin:0}
-.v{position:relative;height:min(74svh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000}
+.v{position:relative;height:min(66svh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000}
 video{width:100%;height:100%;display:block;object-fit:cover}
 button{position:absolute;inset:0;width:100%;border:0;background:rgba(15,8,4,.22);cursor:pointer;display:grid;place-items:center;font:inherit;color:#17101a}
 button[hidden]{display:none}
@@ -26,11 +26,15 @@ button span{display:inline-flex;align-items:center;gap:12px;min-height:60px;padd
 button svg{width:18px;flex:none}
 :focus-visible{outline:3px solid #fff;outline-offset:-5px}
 p{margin:0;color:#d8c8b4;font-size:14px;max-width:36ch}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid #ffd27a;color:#ffd27a;font-weight:600;font-size:15px;text-decoration:none}
+nav .w{background:#ffd27a;color:#17101a}
 </style></head><body>
 <h1>فكرة إعلان لـ La Maison</h1>
 <div class="v"><video src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
 <button type="button"><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1v18l16-9z" fill="currentColor"/></svg>شغّل الفيديو</span></button></div>
 <p>فكرة مقترحة من زاد أونلاين ميديا بصور منتجات <span style="white-space:nowrap">La Maison</span>، مش إعلان رسمي.</p>
+<nav><a class="w" href="https://wa.me/201288992942?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%81%D9%83%D8%B1%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20La%20Maison%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1.">كلمنا على واتساب</a><a href="tel:+201030455606">اتصل <bdi dir="ltr">010 30455606</bdi></a></nav>
 <script>
 const v=document.querySelector('video'),b=document.querySelector('button');
 b.onclick=()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{b.hidden=false;v.controls=false})};
