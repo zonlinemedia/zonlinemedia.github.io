@@ -15,110 +15,108 @@ const ORD=["","الأول","التاني","التالت","الرابع","الخ�
 function sunAt(h){const a=(h-6)/12*Math.PI,s=Math.sin(a),y=s*Math.cos(Math.PI/6),low=1-clamp(y/.6);
   return {dir:[Math.cos(a),Math.max(.09,y),s*.5],sun:[1.08+.12*low,1.02-.2*low,.93-.45*low],sky:[.96+.06*low,1-.05*low,1.05-.07*low]};}
 const reach=(u,h)=>{const d=sunAt(h).dir;return Math.max(0,d[0]*u.x,d[2]*u.z)*clamp(Math.sin((h-6)/12*Math.PI)*3.5);};   // أقوى واجهة في الشقة
-const cells=u=>Array.from({length:24},(_,k)=>{const v=reach(u,6.25+k/2);return `<i style="background:rgb(255 ${Math.round(150+70*v)} 49/${v<.06?0:(.35+.65*clamp(v*1.3)).toFixed(2)})"></i>`;}).join("");
 const sunText=u=>u.z>0?(u.x>0?"شمس طول اليوم، وأقواها الصبح.":"شمس طول اليوم، وأقواها بعد الضهر."):(u.x>0?"شمس الصبح بس، وبعد الضهر ضِلّة.":"ضِلّة لحد الضهر، وبعدها شمس من الغربي.");
 const clock=h=>{const m=Math.round(h*2)*30,H=Math.floor(m/60),x=H%12||12;return `${x}:${String(m%60).padStart(2,"0")} ${H<12?"ص":"م"}`;};
 const SKY=[[6.5,246,190,163],[8.5,190,217,233],[11,162,212,238],[15.2,164,211,235],[16.3,238,217,190],[17.5,240,163,128]];
 function sky(h){let i=1;while(i<SKY.length-1&&SKY[i][0]<h)i++;const a=SKY[i-1],b=SKY[i],k=clamp((h-a[0])/(b[0]-a[0]));return `rgb(${[1,2,3].map(j=>Math.round(mix(a[j],b[j],k))).join(" ")})`;}
 
 /* ---- الحالة ---- */
-const S={floor:null,unit:null,hour:15,dir:"all",beds:"all",list:(store.get("dilla")||[]).filter(id=>byId(id)&&!byId(id).sold)};
+const S={floor:null,unit:null,hour:16,dir:"all",beds:"all",list:(store.get("dilla")||[]).filter(id=>byId(id)&&!byId(id).sold)};
 const fits=a=>!a.sold&&(S.dir==="all"||(S.dir==="n")===(a.z<0))&&(S.beds==="all"||a.t.beds===+S.beds);
 const open=()=>typeof S.floor==="number";
 let wake=()=>{},home=()=>{};
 
-/* ---- اللوحة ---- */
-const panel=$("panel");
-function chip(k,v,t){return `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===v}">${t}</button>`;}
+/* ---- الخطوات ---- */
+const panel=$("panel"),rooms=t=>t.beds===3?"3 أوض نوم":"أوضتين نوم",free=f=>flats.filter(a=>(!f||a.f===f)&&fits(a)),low=l=>Math.min(...l.map(a=>a.price));
+const many=n=>n===1?"شقة واحدة متاحة":n===2?"شقتين متاحين":n+" شقق متاحة";
+$("from").textContent=million(low(flats.filter(a=>!a.sold)));$("kfree").textContent=flats.filter(a=>!a.sold).length+" شقة";
 function paint(focus){
-  panel.classList.toggle("open",S.floor!==null);
-  const n=flats.filter(fits).length;
-  if(S.floor===null)panel.innerHTML=`<h1>شقتك بحري ولا قبلي؟</h1><p>افتح العمارة دور دور، وحرّك الشمس تشوفها بتدخل أنهي أوضة. البلكونات البرتقالي لسه متاحة.</p>
-    <div class="chips" role="group" aria-label="فلتر الشقق">${chip("dir","n","بحري")}${chip("dir","s","قبلي")}${chip("beds","3","3 أوض")}${chip("beds","2","أوضتين")}</div>
-    <p><b>${n?n+" شقة متاحة":"مفيش شقة بالمواصفات دي"}</b>${n?"، من "+million(Math.min(...flats.filter(fits).map(a=>a.price))):"، شيل اختيار من فوق."}</p>
-    ${n?`<button type="button" class="btn dark" data-open>افتح الدور ${ORD[best().f]}</button>`:""}`;
-  else if(S.floor==="roof")panel.innerHTML=`<div class="card"><div class="top"><h2>السطح</h2><button type="button" class="x" data-close>العمارة كلها</button></div><p>برجولة وقعدة ناحية القبلي، وزرع على الأطراف، وألواح شمسية لإضاءة السلم والمدخل. مفتوح لكل السكان.</p></div>`;
-  else if(S.floor==="gate")panel.innerHTML=`<div class="card"><div class="top"><h2>المدخل</h2><button type="button" class="x" data-close>العمارة كلها</button></div><p>باب العمارة على الشارع القبلي، ومحلات على النواصي، وأسانسير وسلم في النص بين الشقق.</p></div>`;
-  else{
-    const map=`<div class="map" role="group" aria-label="شقق الدور. البحري فوق.">${D.units.map((u,i)=>{const a=flat(S.floor,i);return `<button type="button" data-unit="${i}" class="${a.sold?"gone":""}" aria-pressed="${S.unit===i}"><b>${u.name}</b><small>${a.sold?"اتباعت":(a.price/1e6).toFixed(2)+" مليون"}</small></button>`;}).join("")}</div>`;
-    let more=`<p>اختار شقة من المربعات أو من على المجسّم.</p>`;
-    if(S.unit!==null){const a=flat(S.floor,S.unit),on=S.list.includes(a.id);
-      more=(a.sold?`<p class="price">الشقة دي اتباعت</p>`:`<p class="price">${million(a.price)}</p>`)+
-      `<dl class="facts"><div><dt>شقة</dt><dd>${a.id}</dd></div><div><dt>المساحة</dt><dd>${a.t.area} م²</dd></div><div><dt>النوم</dt><dd>${a.t.beds===3?"3 أوض":"أوضتين"}</dd></div></dl>
-      <div class="mini" aria-hidden="true">${cells(a)}</div><p style="margin-top:6px">${sunText(a)}</p>`+
-      (a.sold?`<div class="acts"><button type="button" class="btn dark" data-like>شوف زيها في دور تاني</button></div>`:`<div class="acts"><button type="button" class="btn" data-add>${on?"شيلها من المعاينة":"ضيفها للمعاينة"}</button>${on?`<a class="btn line" href="#book">احجز الميعاد</a>`:`<a class="btn line" href="#pay">القسط</a>`}</div>`);}
-    panel.innerHTML=`<div class="card"><div class="top"><h2>الدور ${ORD[S.floor]}</h2><button type="button" class="x" data-close>العمارة كلها</button></div>${map}${more}</div>`;
+  const step=S.floor===null?1:S.unit===null?2:3;
+  $("guide").textContent=step===1?"دوس على أي دور في العمارة":step===2?"دوس على الشقة اللي عايز تشوفها":"اسحب عشان تلف حوالين الشقة";
+  $("light").hidden=step!==3||!live;
+  document.querySelectorAll("#steps button").forEach((b,i)=>{b.disabled=i+1>step;if(i+1===step)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+  if(step===1){
+    const chip=(v,t)=>`<button type="button" data-beds="${v}" aria-pressed="${S.beds===v}">${t}</button>`;
+    panel.innerHTML=`<h3>عايز أنهي دور؟</h3><div class="chips" role="group" aria-label="عدد الأوض">${chip("all","كل الشقق")}${chip("2","أوضتين نوم")}${chip("3","3 أوض نوم")}</div><ul class="floors">`+
+      Array.from({length:D.floors},(_,i)=>D.floors-i).map(f=>{const l=free(f);return `<li><button type="button" data-f="${f}"${l.length?"":" disabled"}><b>الدور ${ORD[f]}</b><span>${l.length?many(l.length):"مفيش متاح"}</span><em>${l.length?"من "+(low(l)/1e6).toFixed(2)+" مليون":""}</em></button></li>`;}).join("")+`</ul>`;
+  }else if(step===2){
+    panel.innerHTML=`<button type="button" class="back" data-step="1">كل الأدوار</button><h3>الدور ${ORD[S.floor]}: عايز أنهي شقة؟</h3><ul class="flats">`+
+      [1,0,3,2].map(i=>flat(S.floor,i)).map(a=>`<li><button type="button" data-unit="${a.i}" class="${a.sold?"gone":""}"${a.sold?" disabled":""}><img src="generated/${a.img}.webp" data-saql-view="${a.img}" alt="" width="1000" height="800"><b>${a.name}</b><span>${rooms(a.t)}، ${a.t.area} م²</span><em>${a.sold?"اتباعت":million(a.price)}</em></button></li>`).join("")+`</ul>`;
+  }else{
+    const a=flat(S.floor,S.unit),on=S.list.includes(a.id);
+    panel.innerHTML=`<button type="button" class="back" data-step="2">شقق الدور ${ORD[S.floor]}</button><h3>شقة ${a.id}، ${a.name}</h3><p class="price">${million(a.price)}</p><p>أو مقدم ${money(a.price*.1)} و<b>${money(a.price*.9/96)} في الشهر</b> على 8 سنين.</p>
+      <dl class="facts"><div><dt>المساحة</dt><dd>${a.t.area} م²</dd></div><div><dt>النوم</dt><dd>${a.t.beds===3?"3 أوض":"أوضتين"}</dd></div><div><dt>الدور</dt><dd>${ORD[a.f]}</dd></div></dl>
+      <p class="sunny">${sunText(a)}</p>
+      <button type="button" class="btn" data-book>احجز معاينة للشقة دي</button><button type="button" class="btn line" data-add aria-pressed="${on}">${on?"متضافة للمعاينة، شيلها":"ضيفها وكمّل تتفرج"}</button>`;
   }
-  document.querySelectorAll("#lift button").forEach(b=>b.setAttribute("aria-pressed",String(S.floor)===b.dataset.f));
-  if(focus)panel.querySelector(focus)?.focus({preventScroll:true});
+  if(focus)(panel.querySelector(focus)||panel).focus({preventScroll:true});
   pay();tags();wake();
 }
-const best=()=>flats.filter(fits).find(a=>a.f>=3)||flats.find(fits);
-function go(floor,unit=null,focus){S.floor=floor;S.unit=unit;home();paint(focus);}
+const best=()=>free().find(a=>a.f>=3)||free()[0];
+let live=false;
+function go(floor,unit=null,focus){if(floor!==null&&unit!==null&&flat(floor,unit).sold)unit=null;S.floor=floor;S.unit=unit;home();paint(focus);
+  if(innerWidth<=1000&&focus)$("steps").scrollIntoView();}   // على الموبايل: المجسّم يفضل قدام العين مع كل خطوة
+const back=n=>n===1?go(null,null,"[data-f]:not(:disabled)"):n===2?go(S.floor,null,"[data-unit]:not(:disabled)"):0;
+$("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(b)back(+b.dataset.step);});
 panel.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.k){S[d.k]=String(S[d.k])===d.v?"all":d.v;paint(`[data-k="${d.k}"][data-v="${d.v}"]`);}
-  else if("open" in d)go(best().f,null,".x");
-  else if("close" in d)go(null,null,"[data-open]");
-  else if(d.unit){const i=+d.unit;go(S.floor,S.unit===i?null:i,`[data-unit="${i}"]`);}
-  else if("like" in d){const a=flats.filter(x=>x.i===S.unit&&!x.sold).sort((p,q)=>Math.abs(p.f-S.floor)-Math.abs(q.f-S.floor))[0];go(a.f,a.i,"[data-add]");}
-  else if("add" in d){toggle(flat(S.floor,S.unit).id);paint("[data-add]");}});
-$("lift").innerHTML=`<button type="button" class="w" data-f="roof">سطح</button>`+Array.from({length:D.floors},(_,i)=>D.floors-i).map(f=>`<button type="button" data-f="${f}" aria-label="الدور ${ORD[f]}">${f}</button>`).join("")+`<button type="button" class="w" data-f="gate">مدخل</button>`;
-$("lift").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const f=isNaN(b.dataset.f)?b.dataset.f:+b.dataset.f;go(S.floor===f?null:f,typeof f==="number"&&S.floor!==f&&open()?S.unit:null);});
-$("goroof").onclick=()=>{go("roof");$("stage").scrollIntoView();};
+  if(d.beds){S.beds=d.beds;paint(`[data-beds="${d.beds}"]`);}
+  else if(d.step)back(+d.step);else if(d.f)go(+d.f,null,".back");else if(d.unit)go(S.floor,+d.unit,".back");
+  else if("add" in d){toggle(flat(S.floor,S.unit).id);paint("[data-add]");}
+  else if("book" in d){const id=flat(S.floor,S.unit).id;if(!S.list.includes(id))toggle(id);paint();$("book").scrollIntoView();$("name").focus({preventScroll:true});}});
+$("light").addEventListener("click",e=>{const h=e.target.dataset.h;if(h){S.hour=+h;sunBtn();wake();}});
+const sunBtn=()=>document.querySelectorAll("#light button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===S.hour));
 
 /* ---- المجسّم ---- */
 const wideView=()=>innerWidth>760;
 const canvas=$("view"),model=$("model"),box=$("tags"),tip=$("tip");
-const Y=f=>.38+.3*(f-1),PALE=0xEFE9DF,LIT=0xFF6A2B;
+const Y=f=>.38+.3*(f-1),PALE=0xE4D8C4,LIT=0xC9743F;
 let project=null;
 function tags(){
   if(!project||!open()){box.innerHTML="";return;}
   const y=Y(S.floor)+.3;let t;
-  if(S.unit===null)t=[["بحري",0,y,-1.32,"side"],["قبلي",0,y,1.32,"side"],["شرقي",1.52,y,0,"side"],["غربي",-1.52,y,0,"side"],...D.units.map((u,i)=>[flat(S.floor,i).sold?"اتباعت":"شقة "+flat(S.floor,i).id,u.x*.72,y,u.z*.56,""])];
+  if(S.unit===null)t=D.units.map((u,i)=>{const f=flat(S.floor,i);return [f.sold?"اتباعت":f.name+" "+(f.price/1e6).toFixed(2)+" مليون",u.x*.68,y,u.z*.56,f.sold?"":"side"];});
   else{const u=D.units[S.unit];t=D.types[u.type].rooms.filter(r=>wideView()||r[0]!=="حمام").map(r=>[r[0],u.x*(1.2-r[1]),y-.12,u.z*(1-r[2]),""]);}
   box.innerHTML=t.map(a=>`<span class="${a[4]}">${a[0]}</span>`).join("");[...box.children].forEach((s,i)=>s.at=t[i].slice(1,4));
 }
 try{
   const view=saql(canvas,window.SAQL_SCENE),all=Object.values(view.parts),pre=k=>all.filter(p=>p.id.startsWith(k));
   const M={site:pre("st_"),gate:pre("gf_"),roof:pre("rf_"),
-    out:pre("fl_").filter(p=>!/^fl_(\d_|core|stair|lift|xcap|ccap|par)/.test(p.id)),
+    out:pre("fl_").filter(p=>!/^fl_(\d_|core|stair|lift|xcap|ccap|par|led)/.test(p.id)),
     inn:pre("fl_").filter(p=>/^fl_(\d_|core|stair|lift|xcap|ccap)/.test(p.id)),
     par:[0,1,2,3].map(i=>pre("fl_par"+i))};
   const blend=(a,b,k)=>{let c=0;for(const s of [16,8,0])c|=Math.round(mix(a>>s&255,b>>s&255,k))<<s;return c;};
   const up=Array(9).fill(0),dim=[0,0,0,0],glow=flats.map(a=>a.sold?0:1);   // up[f]: قد إيه الدور اترفع
-  const cam={yaw:calm?.55:1.15,pitch:.28,dist:calm?7.9:8.9,tx:0,ty:.98,tz:0,hour:calm?15:7,shift:null};
-  let goal={yaw:.55,pitch:.28,dist:7.9,tx:0,ty:.98,tz:0},tilt=[0,0,0,0],drag=null,moved=0,playing=false,hover=null,age=0;
+  const cam={yaw:calm?.55:1.15,pitch:.28,dist:calm?7.3:8.3,tx:0,ty:1.05,tz:0,hour:S.hour,shift:null};
+  let goal={yaw:.55,pitch:.28,dist:7.3,tx:0,ty:1.05,tz:0},tilt=[0,0,0,0],drag=null,moved=0,hover=null;
   home=()=>{const u=S.unit===null?null:D.units[S.unit];
-    goal=S.floor===null?{yaw:.55,pitch:.28,dist:7.9,tx:0,ty:.98,tz:0}
+    goal=S.floor===null?{yaw:.55,pitch:.28,dist:7.3,tx:0,ty:1.05,tz:0}
       :S.floor==="roof"?{yaw:.42,pitch:.55,dist:4.6,tx:0,ty:2.55,tz:0}
       :S.floor==="gate"?{yaw:-.35,pitch:.13,dist:3.7,tx:0,ty:.42,tz:.9}
-      :u?{yaw:.35*-u.x,pitch:1.0,dist:wideView()?3.25:2.95,tx:u.x*(wideView()?.6:.78),ty:Y(S.floor)+(wideView()?.12:.04),tz:u.z*.5}
-      :{yaw:.3,pitch:.92,dist:4.4,tx:0,ty:Y(S.floor)+.05,tz:0};
+      :u?{yaw:.35*-u.x,pitch:1.0,dist:2.75,tx:u.x*.7,ty:Y(S.floor)+.04,tz:u.z*.5}
+      :{yaw:.3,pitch:.92,dist:3.9,tx:0,ty:Y(S.floor)+.05,tz:0};
     // أقصر لفّة
     goal.yaw+=Math.round((cam.yaw-goal.yaw)/(2*Math.PI))*2*Math.PI;};
-  const fit=()=>{const a=canvas.clientWidth/canvas.clientHeight,w=a*(wideView()?.62:1);return Math.max(1,(wideView()?1.0:.98)/w);};
+  const fit=()=>{const a=canvas.clientWidth/canvas.clientHeight,w=a;return Math.max(1,(open()&&S.unit!==null?1.05:.98)/w);};
   function frame(dt){
     let busy=false;const go=(o,k,to,r)=>{const d=to-o[k];if(Math.abs(d)<.0006){o[k]=to;return;}o[k]+=d*(calm?1:1-Math.exp(-dt*r));busy=true;};
-    age+=dt;
     const top=open()?S.floor:99;
     for(let f=2;f<=8;f++){const to=f>top?1:0,rate=dt/.75;if(up[f]!==to){up[f]=calm?to:clamp(up[f]+Math.sign(to-up[f])*rate);busy=true;}}
     // الكاميرا تستنى لحد ما الأدوار اللي فوق تبدأ تطلع
     const lag=open()&&up[8]<.45?.6:4.2;
     for(const k of ["pitch","dist","tx","ty","tz"])go(cam,k,goal[k],lag);if(!drag)go(cam,"yaw",goal.yaw,Math.min(4.2,lag*2));
-    if(cam.hour!==S.hour)go(cam,"hour",S.hour,age<3?1.8:9);
+    if(cam.hour!==S.hour)go(cam,"hour",S.hour,5);
     for(let i=0;i<4;i++)go(dim,i,open()&&S.unit!==null&&S.unit!==i?1:0,6);
     flats.forEach((a,i)=>go(glow,i,fits(a)?1:0,7));
     go(tilt,2,tilt[0],7);go(tilt,3,tilt[1],7);
-    if(playing){S.hour+=dt*1.5;if(S.hour>17.5)S.hour=6.5,cam.hour=6.5;setHour();busy=true;}
     const items=[],put=(ps,y,paint)=>{for(const p of ps)items.push({part:p,y,color:paint?paint(p):p.color,alpha:1});};
     put(M.site,0);put(M.gate,0);
     for(let f=1;f<=7;f++){if(up[f]>=1)continue;const y=Y(f)+ease(up[f])*(2.6+.12*f)*ease(up[f]),bare=open()&&f===S.floor||up[Math.min(8,f+1)]>0&&!(up[f]>0);
-      for(const p of M.out)items.push({part:p,y,color:p.color,alpha:bare&&p.id.startsWith("fl_glass")?.16:1});
-      M.par.forEach((ps,i)=>{const k=glow[(f-1)*4+i],h=hover&&hover.f===f&&(hover.i===i||hover.i===null)?.35:0;put(ps,y,()=>blend(blend(PALE,LIT,k),0xFFC531,h*(k>.5?1:.4)));});
+      for(const p of M.out)items.push({part:p,y,color:p.color,alpha:p.id.startsWith("fl_rail")?.3:bare&&p.id.startsWith("fl_glass")?.16:1});
+      M.par.forEach((ps,i)=>{const k=glow[(f-1)*4+i],h=hover&&hover.f===f&&(hover.i===i||hover.i===null)?.35:0;put(ps,y,()=>blend(blend(PALE,LIT,k),0xF2B47C,h*2.4*(k>.5?1:.5)));});
       if(bare)put(M.inn,y,p=>{const m=/^fl_(\d)_/.exec(p.id);return m?blend(p.color,PALE,dim[m[1]]*.94):p.color;});}
     if(up[8]<1)put(M.roof,Y(8)+ease(up[8])*ease(up[8])*3.5);
     const s=sunAt(cam.hour),l=Math.hypot(...s.dir),key=s.dir.map(x=>x/l),near=open()&&up[8]>=1;
-    const c={yaw:cam.yaw+tilt[2],pitch:clamp(cam.pitch+tilt[3],.04,1.35),distance:cam.dist*fit(),target:[cam.tx,cam.ty,cam.tz],shift:wideView()?-.34:0};
+    const c={yaw:cam.yaw+tilt[2],pitch:clamp(cam.pitch+tilt[3],.04,1.35),distance:cam.dist*fit(),target:[cam.tx,cam.ty,cam.tz],shift:0};
     view.draw({items,...c,key,sun:s.sun,sky:s.sky,focus:near?[0,Y(S.floor),0]:[0,1.1,0],reach:near?1.75:3.1,
       stamp:[near,S.floor,cam.hour.toFixed(3),up.map(x=>x.toFixed(3))].join(),maxDpr:busy||drag?1.5:2});
     model.parentElement.style.setProperty("--sky",sky(cam.hour));
@@ -158,24 +156,17 @@ try{
     if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.hypot(dx,dy);if(moved>5){cam.yaw+=dx/180;goal.yaw=cam.yaw;if(e.pointerType==="mouse"){goal.pitch=cam.pitch=clamp(cam.pitch+dy/260,.06,1.3);}over(null);}drag=[e.clientX,e.clientY];wake();}
     else if(e.pointerType==="mouse"){const p=at(e);over(hit(...p),...p);if(!calm){tilt[0]=(p[0]/canvas.clientWidth-.5)*.12;tilt[1]=(p[1]/canvas.clientHeight-.5)*.05;wake();}}});
   canvas.addEventListener("pointerup",e=>{const tap=drag&&moved<=5;drag=null;wake();if(!tap)return;const h=hit(...at(e));over(null);if(h)go2(h);});
-  const go2=h=>go(h.f,open()&&h.f===S.floor&&S.unit===h.i?null:h.i);
+  const go2=h=>go(h.f,open()&&h.f===S.floor?h.i:null,".back");
   canvas.addEventListener("pointercancel",()=>{drag=null;});canvas.addEventListener("pointerleave",()=>{tilt[0]=tilt[1]=0;over(null);wake();});
   canvas.addEventListener("keydown",e=>{const k=e.key;
     if(k==="ArrowLeft"||k==="ArrowRight")goal.yaw+=k==="ArrowRight"?.25:-.25;
     else if(k==="ArrowUp"||k==="ArrowDown"){const f=open()?S.floor:0;go(clamp(f+(k==="ArrowUp"?1:-1),1,D.floors),S.unit);}
     else if(k==="Escape"||k==="Home")go(null);else return;e.preventDefault();wake();});
-  const icon=()=>{$("playicon").setAttribute("d",playing?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");$("play").setAttribute("aria-label",playing?"وقّف حركة الشمس":"شغّل حركة الشمس");};
-  $("play").onclick=()=>{playing=!playing;age=9;icon();wake();};
-  $("hour").addEventListener("input",()=>{if(playing){playing=false;icon();}age=9;S.hour=+$("hour").value;setHour(true);wake();});
-  canvas.hidden=false;frame(0);document.documentElement.classList.add("live");wake();
-}catch(e){console.warn("3D view is off:",e.message);canvas.hidden=true;document.querySelector(".day").hidden=true;}
-function setHour(own){$("clock").textContent=clock(S.hour);if(!own)$("hour").value=S.hour;$("hour").setAttribute("aria-valuetext",clock(S.hour));}
-
-/* ---- جدول الشمس والنماذج ---- */
-$("bars").innerHTML=D.units.map((u,i)=>`<div class="bar"><b>${u.name}</b><div class="cells" aria-hidden="true">${cells(u)}</div><span>${sunText(u)}</span></div>`).join("")+
-  `<div class="bar axis" aria-hidden="true"><span></span><div class="hours"><span>6 ص</span><span>9 ص</span><span>12 م</span><span>3 م</span><span>6 م</span></div><span></span></div>`;
-$("types").innerHTML=Object.entries(D.types).map(([k,t])=>{const a=flats.filter(x=>x.type===k&&!x.sold);return `<article><img src="generated/${t.img}.webp" data-saql-view="${t.img}" alt="${t.name} من فوق بالعفش" width="880" height="720" loading="lazy"><div><h3>${t.name}، ${t.area} م²</h3><p>${t.text}</p><strong>${a.length} شقة متاحة، من ${million(Math.min(...a.map(x=>x.price)))}</strong><button type="button" class="btn dark" data-type="${k}">افتح واحدة منهم</button></div></article>`;}).join("");
-$("types").addEventListener("click",e=>{const k=e.target.dataset.type;if(!k)return;const a=flats.find(x=>x.type===k&&!x.sold&&x.f>=3);go(a.f,a.i);$("stage").scrollIntoView();});
+  canvas.hidden=false;frame(0);document.documentElement.classList.add("live");live=true;wake();
+}catch(e){console.warn("3D view is off:",e.message);canvas.hidden=true;$("guide").hidden=true;}
+/* ---- النماذج ---- */
+$("types").innerHTML=Object.entries(D.types).map(([k,t])=>{const a=flats.filter(x=>x.type===k&&!x.sold);return `<article><img src="generated/${t.img}.webp" data-saql-view="${t.img}" alt="${t.name} من فوق بالعفش" width="1000" height="800" loading="lazy"><div><h3>${t.name}، ${t.area} م²</h3><p>${t.text}</p><strong>${a.length} شقة متاحة، من ${million(Math.min(...a.map(x=>x.price)))}</strong><button type="button" class="btn dark" data-type="${k}">شوف المتاح</button></div></article>`;}).join("");
+$("types").addEventListener("click",e=>{const k=e.target.dataset.type;if(!k)return;S.beds=String(D.types[k].beds);go(null);$("choose").scrollIntoView();});
 
 /* ---- القسط: بيتبع الشقة المختارة ---- */
 function pay(){
@@ -191,7 +182,7 @@ $("down").oninput=$("years").oninput=pay;
 function toggle(id){S.list=S.list.includes(id)?S.list.filter(x=>x!==id):[...S.list,id];store.set("dilla",S.list);list();}
 function list(){
   $("count").hidden=!S.list.length;$("count").textContent=S.list.length;
-  $("booklead").textContent=S.list.length?"هتتفرج على الشقق دي في نفس الزيارة:":"لسه ما اخترتش شقة. افتح دور من فوق وضيف اللي عاجبك، أو احجز وتختار وإنت هناك.";
+  $("booklead").textContent=S.list.length?"هتتفرج على الشقق دي في نفس الزيارة:":"سيب بياناتك ونحدد معاك الميعاد. ولو عاجبك شقة معينة، اختارها من فوق الأول.";
   $("list").innerHTML=S.list.map(byId).map(a=>`<li><img src="generated/${a.img}.webp" data-saql-view="${a.img}" alt="" width="104" height="80"><div><b>شقة ${a.id}، ${a.name}</b>${million(a.price)}</div><button type="button" class="x" data-del="${a.id}" aria-label="شيل شقة ${a.id}">شيلها</button></li>`).join("");
   hint();
 }
@@ -214,5 +205,5 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const f=e.target,digi
   q.textContent="ده موقع نموذج، فالحجز ما اتبعتش لحد. في موقع شركتك بيوصلك على الواتساب أو على النظام بتاعك.";
   b.type="button";b.className="btn dark";b.textContent="غيّر الميعاد";b.onclick=()=>{$("done").hidden=true;f.hidden=false;f.querySelector("input").focus();};
   $("done").replaceChildren(h,p,q,b);f.hidden=true;$("done").hidden=false;$("done").focus();});
-setHour();list();paint();
+sunBtn();list();paint();
 }

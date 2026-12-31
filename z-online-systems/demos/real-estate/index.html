@@ -5,59 +5,49 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#a9d6ee">
+<meta name="theme-color" content="#231d1b">
 <title>عمارة ضِلّة | موقع نموذج من Z Online Systems</title>
-<meta name="description" content="نموذج لموقع شركة عقارات: افتح العمارة دور دور، ادخل الشقة، وشوف الشمس بتدخلها الساعة كام، واحجز معاينة.">
+<meta name="description" content="نموذج لموقع شركة عقارات: اختار الدور والشقة على مجسّم العمارة، شوفها من جوه، واعرف سعرها واحجز معاينة.">
 <link rel="icon" href="../../brand/icon.png">
 <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#panel">روح لاختيار الشقة</a>
-<p class="note"><span>موقع نموذج: العمارة والأسعار من خيالنا.</span> <a href="../../index.html">Z Online Systems</a></p>
+<a class="skip" href="#choose">روح لاختيار الشقة</a>
+<p class="note"><span>موقع نموذج: العمارة والأسعار للعرض بس.</span> <a href="../../index.html">Z Online Systems</a></p>
 
-<main>
-<section class="stage" id="stage" aria-label="العمارة">
-  <header>
-    <a class="logo" href="#stage" aria-label="ضِلّة، أول الصفحة"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 40V18A14 14 0 0 1 18 4h22v8H20a8 8 0 0 0-8 8v20z" fill="currentColor"/><path d="M17 40V25a8 8 0 0 1 8-8h15v7H27a3 3 0 0 0-3 3v13z" fill="#ff6a2b"/><path d="M29 40V29h11v11z" fill="currentColor" opacity=".28"/></svg><b>ضِلّة</b></a>
-    <nav aria-label="أقسام الصفحة"><a href="#sun">شمس كل شقة</a><a href="#plans">النماذج</a><a href="#pay">التقسيط</a></nav>
-    <a class="btn dark" href="#book">المعاينة <span class="count" id="count" hidden></span></a>
-  </header>
-  <div class="model" id="model">
-    <img id="still" src="generated/hero.webp" data-saql-view="hero" alt="عمارة ضِلّة: سبع أدوار بأركان مدوّرة وبلكونات برتقالي" width="1200" height="1200">
-    <canvas id="view" hidden tabindex="0" role="img" aria-label="مجسّم العمارة. اسحب أو استخدم الأسهم للف، ودوس على أي دور عشان تفتحه."></canvas>
-    <div class="tags" id="tags" aria-hidden="true"></div>
-    <div class="tip" id="tip" hidden></div>
-  </div>
-  <div class="lift" id="lift" role="group" aria-label="اختار الدور"></div>
-  <div class="day">
-    <button type="button" id="play" aria-label="شغّل حركة الشمس"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-    <label for="hour">الشمس <output id="clock" for="hour"></output></label>
-    <input id="hour" type="range" min="6.5" max="17.5" step="0.1" value="15" dir="ltr">
-  </div>
-  <div class="panel" id="panel" aria-live="polite" tabindex="-1"></div>
-</section>
+<header class="head"><a class="logo" href="#top" aria-label="ضِلّة، أول الصفحة"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 40V18A14 14 0 0 1 18 4h22v8H20a8 8 0 0 0-8 8v20z" fill="currentColor"/><path d="M17 40V25a8 8 0 0 1 8-8h15v7H27a3 3 0 0 0-3 3v13z" fill="#d98a55"/></svg><b>ضِلّة</b></a>
+  <nav aria-label="أقسام الصفحة"><a href="#choose">الشقق والأسعار</a><a href="#plans">التصميم من جوه</a><a href="#pay">التقسيط</a></nav>
+  <a class="btn" href="#book">احجز معاينة <span class="count" id="count" hidden></span></a></header>
+<main id="top">
+<section class="hero"><picture><source media="(max-width:760px)" srcset="generated/tall.webp"><img src="generated/hero.webp" data-saql-view="hero" alt="عمارة ضِلّة وقت الغروب: سبع أدوار بأركان مدوّرة وبلكونات زجاج" width="1920" height="1080" fetchpriority="high"></picture>
+  <div class="say"><h1>شقق للبيع في القاهرة الجديدة</h1><p>عمارة ضِلّة: 28 شقة بس، وكل شقة ليها ناصية وبلكونة.</p><p class="from">من <b id="from"></b></p>
+  <div class="acts"><a class="btn" href="#choose">اختار شقتك</a><a class="btn glass" href="#book">احجز معاينة</a></div></div></section>
+<dl class="keys"><div><dt>متاح دلوقتي</dt><dd id="kfree"></dd></div><div><dt>المساحة</dt><dd>125 و150 م²</dd></div><div><dt>النوم</dt><dd>أوضتين أو 3</dd></div><div><dt>المقدم</dt><dd>من 10%</dd></div><div><dt>التقسيط</dt><dd>لحد 8 سنين</dd></div></dl>
 
-<section class="sun" id="sun"><div class="in">
-  <h2>شقتك فيها شمس الساعة كام؟</h2>
-  <p>ده أول سؤال بيتسأل في أي معاينة. كل ما اللون يقوى، الشمس بتبقى داخلة على الواجهة أكتر.</p>
-  <div class="bars" id="bars"></div>
-  <p class="small">محسوبة لمكان في القاهرة في يوم اعتدال (مارس أو سبتمبر)، من غير ضل العماير اللي جنبها.</p>
+<section class="choose" id="choose"><div class="in">
+  <h2>اختار شقتك</h2>
+  <ol class="steps" id="steps"><li><button type="button" data-step="1"><i>1</i>الدور</button></li><li><button type="button" data-step="2"><i>2</i>الشقة</button></li><li><button type="button" data-step="3"><i>3</i>السعر والمعاينة</button></li></ol>
+  <div class="work"><div class="model" id="model">
+      <img id="still" src="generated/view.webp" data-saql-view="view" alt="مجسّم العمارة" width="1100" height="1100" loading="lazy">
+      <canvas id="view" hidden tabindex="0" role="img" aria-label="مجسّم العمارة. دوس على دور عشان تفتحه، واسحب أو استخدم الأسهم للف."></canvas>
+      <div class="tags" id="tags" aria-hidden="true"></div><div class="tip" id="tip" hidden></div>
+      <p class="hintbar" id="guide"></p>
+      <div class="light" id="light" role="group" aria-label="الشمس في الشقة" hidden><span>الشمس</span><button type="button" data-h="8.5">الصبح</button><button type="button" data-h="12">الضهر</button><button type="button" data-h="16">العصر</button></div>
+    </div>
+    <div class="panel" id="panel" tabindex="-1"></div></div>
 </div></section>
 
-<section class="plans" id="plans"><div class="in">
-  <h2>نموذجين، وكل شقة على ناصية</h2>
-  <div class="two" id="types"></div>
-</div></section>
-
-<section class="roof"><img src="generated/roof.webp" data-saql-view="roof" alt="سطح العمارة: برجولة وقعدة وزرع" width="1200" height="760" loading="lazy">
-  <div><h2>السطح للسكان كلهم</h2><p>برجولة وقعدة ناحية القبلي، زرع على الأطراف، وألواح شمسية لإضاءة السلم والمدخل.</p><button type="button" class="btn dark" id="goroof">شوفه على المجسّم</button></div>
-</section>
+<section class="inside" id="plans"><img src="generated/living.webp" data-saql-view="living" alt="الريسبشن: حيطة زجاج ملفوفة، كنبة كبيرة، ونور العصر داخل" width="1920" height="1080" loading="lazy">
+  <div class="cap"><h2>الريسبشن على الناصية، والزجاج من الأرض للسقف</h2></div></section>
+<section class="plans"><div class="in"><h2>تصميمين للشقق</h2><div class="two" id="types"></div></div></section>
+<section class="roof"><img src="generated/roof.webp" data-saql-view="roof" alt="السطح وقت الغروب: برجولة وقعدة وزرع" width="1600" height="1000" loading="lazy">
+  <div><h2>سطح للسكان كلهم</h2><p>قعدة تحت البرجولة، وزرع على الأطراف، وألواح شمسية لإضاءة السلم والمدخل.</p></div></section>
 
 <section class="pay" id="pay"><div class="in">
   <div><h2>احسب القسط</h2><p id="payfor"></p>
-    <label class="field" for="down"><span>المقدم <output id="downo" for="down"></output></span><input type="range" id="down" min="10" max="60" step="5" value="20" dir="ltr"></label>
-    <label class="field" for="years"><span>المدة <output id="yearso" for="years"></output></span><input type="range" id="years" min="1" max="8" step="1" value="6" dir="ltr"></label></div>
+    <label class="field" for="down"><span>المقدم <output id="downo" for="down"></output></span><input type="range" id="down" min="10" max="60" step="5" value="10" dir="ltr"></label>
+    <label class="field" for="years"><span>المدة <output id="yearso" for="years"></output></span><input type="range" id="years" min="1" max="8" step="1" value="8" dir="ltr"></label></div>
   <div class="sum"><p>القسط الشهري</p><strong id="month"></strong><div class="split" aria-hidden="true"><i id="splitd"></i></div><dl><div><dt>المقدم</dt><dd id="downv"></dd></div><div><dt>الباقي على أقساط</dt><dd id="restv"></dd></div></dl><p class="small">حساب بسيط من غير فوايد، للتجربة بس.</p></div>
 </div></section>
 
