@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9d6ee">
+<title>عمارة ضِلّة | موقع نموذج من Z Online Systems</title>
+<meta name="description" content="نموذج لموقع شركة عقارات: افتح العمارة دور دور، ادخل الشقة، وشوف الشمس بتدخلها الساعة كام، واحجز معاينة.">
+<link rel="icon" href="../../brand/icon.png">
+<link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#panel">روح لاختيار الشقة</a>
+<p class="note"><span>موقع نموذج: العمارة والأسعار من خيالنا.</span> <a href="../../index.html">Z Online Systems</a></p>
+
+<main>
+<section class="stage" id="stage" aria-label="العمارة">
+  <header>
+    <a class="logo" href="#stage" aria-label="ضِلّة، أول الصفحة"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 40V18A14 14 0 0 1 18 4h22v8H20a8 8 0 0 0-8 8v20z" fill="currentColor"/><path d="M17 40V25a8 8 0 0 1 8-8h15v7H27a3 3 0 0 0-3 3v13z" fill="#ff6a2b"/><path d="M29 40V29h11v11z" fill="currentColor" opacity=".28"/></svg><b>ضِلّة</b></a>
+    <nav aria-label="أقسام الصفحة"><a href="#sun">شمس كل شقة</a><a href="#plans">النماذج</a><a href="#pay">التقسيط</a></nav>
+    <a class="btn dark" href="#book">المعاينة <span class="count" id="count" hidden></span></a>
+  </header>
+  <div class="model" id="model">
+    <img id="still" src="generated/hero.webp" data-saql-view="hero" alt="عمارة ضِلّة: سبع أدوار بأركان مدوّرة وبلكونات برتقالي" width="1200" height="1200">
+    <canvas id="view" hidden tabindex="0" role="img" aria-label="مجسّم العمارة. اسحب أو استخدم الأسهم للف، ودوس على أي دور عشان تفتحه."></canvas>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <div class="lift" id="lift" role="group" aria-label="اختار الدور"></div>
+  <div class="day">
+    <button type="button" id="play" aria-label="شغّل حركة الشمس"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <label for="hour">الشمس <output id="clock" for="hour"></output></label>
+    <input id="hour" type="range" min="6.5" max="17.5" step="0.1" value="15" dir="ltr">
+  </div>
+  <div class="panel" id="panel" aria-live="polite" tabindex="-1"></div>
+</section>
+
+<section class="sun" id="sun"><div class="in">
+  <h2>شقتك فيها شمس الساعة كام؟</h2>
+  <p>ده أول سؤال بيتسأل في أي معاينة. كل ما اللون يقوى، الشمس بتبقى داخلة على الواجهة أكتر.</p>
+  <div class="bars" id="bars"></div>
+  <p class="small">محسوبة لمكان في القاهرة في يوم اعتدال (مارس أو سبتمبر)، من غير ضل العماير اللي جنبها.</p>
+</div></section>
+
+<section class="plans" id="plans"><div class="in">
+  <h2>نموذجين، وكل شقة على ناصية</h2>
+  <div class="two" id="types"></div>
+</div></section>
+
+<section class="roof"><img src="generated/roof.webp" data-saql-view="roof" alt="سطح العمارة: برجولة وقعدة وزرع" width="1200" height="760" loading="lazy">
+  <div><h2>السطح للسكان كلهم</h2><p>برجولة وقعدة ناحية القبلي، زرع على الأطراف، وألواح شمسية لإضاءة السلم والمدخل.</p><button type="button" class="btn dark" id="goroof">شوفه على المجسّم</button></div>
+</section>
+
+<section class="pay" id="pay"><div class="in">
+  <div><h2>احسب القسط</h2><p id="payfor"></p>
+    <label class="field" for="down"><span>المقدم <output id="downo" for="down"></output></span><input type="range" id="down" min="10" max="60" step="5" value="20" dir="ltr"></label>
+    <label class="field" for="years"><span>المدة <output id="yearso" for="years"></output></span><input type="range" id="years" min="1" max="8" step="1" value="6" dir="ltr"></label></div>
+  <div class="sum"><p>القسط الشهري</p><strong id="month"></strong><div class="split" aria-hidden="true"><i id="splitd"></i></div><dl><div><dt>المقدم</dt><dd id="downv"></dd></div><div><dt>الباقي على أقساط</dt><dd id="restv"></dd></div></dl><p class="small">حساب بسيط من غير فوايد، للتجربة بس.</p></div>
+</div></section>
+
+<section class="book" id="book"><div class="in">
+  <div><h2>احجز معاينة</h2><p id="booklead"></p><ul id="list"></ul></div>
+  <form id="form" novalidate>
+    <fieldset><legend>اليوم</legend><div class="pick" id="days"></div></fieldset>
+    <fieldset><legend>الساعة <span id="hint"></span></legend><div class="pick" id="times"></div></fieldset>
+    <div class="row"><label for="name">الاسم<input id="name" name="name" autocomplete="name" required></label>
+    <label for="phone">رقم الموبايل<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">احجز المعاينة</button>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"></div>
+</div></section>
+</main>
+
+<footer><div class="in"><div><h2>عايز موقع زي ده لشركتك؟</h2><p>عمارة واحدة أو مشروع كامل، والعميل يختار شقته قبل ما يكلمك.</p></div>
+  <a class="btn" href="https://wa.me/201288992942?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%D9%87%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A" target="_blank" rel="noopener">كلم Z Online Systems واتساب</a></div>
+</footer>
+<script src="data.js"></script>
+<script src="engine/viewer.js"></script>
+<script src="generated/scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
