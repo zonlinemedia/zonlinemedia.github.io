@@ -1,0 +1,48 @@
+{
+  "compiler": "c++",
+  "build": "02a2d516bf95d411",
+  "vertices": 39932,
+  "triangles": 69950,
+  "assets": {
+    "hero.png": {
+      "sha256": "7249e165c7cc270ac2050a18489d58ac68d085690f0c7c69c574113ae61d409c",
+      "size": [
+        1300,
+        1200
+      ],
+      "renderer": "engine/render.cpp"
+    },
+    "clap.png": {
+      "sha256": "ddd6c70f04def4feef7efe0ebce95b541ccda6db606ad9bd6f81cd65be26c77a",
+      "size": [
+        560,
+        560
+      ],
+      "renderer": "engine/render.cpp"
+    },
+    "mic.png": {
+      "sha256": "951e4dbf23261a83fbc3d33953fdf98b7055b3567346cab2a6752ee8153bee4d",
+      "size": [
+        560,
+        560
+      ],
+      "renderer": "engine/render.cpp"
+    },
+    "speaker.png": {
+      "sha256": "e8c673fb0f307ff2d9af901ccbf67026b643a9f1e6c154ed91a0251ac3379720",
+      "size": [
+        560,
+        560
+      ],
+      "renderer": "engine/render.cpp"
+    },
+    "phone.png": {
+      "sha256": "e210a8febe1a3ac19c8df9113cfd58507bfbf4e3dd7fdd1ca42279eeb15a14d1",
+      "size": [
+        560,
+        560
+      ],
+      "renderer": "engine/render.cpp"
+    }
+  }
+}
