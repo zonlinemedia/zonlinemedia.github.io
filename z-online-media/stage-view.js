@@ -1,6 +1,6 @@
 'use strict';
 { // المسرح: 8 شاشات حوالين اللوجو. الشاشة اللي قدام بتشغّل أول 5 ثواني من الفيديو
-const cv=$('stage'),box=cv.parentElement,N=STAGE.length,R=1.52,SIZE=1.2,STEP=Math.PI*2/N;
+const cv=$('stage'),box=cv.parentElement,N=STAGE.length,R=1.52,SIZE=1.2,STEP=Math.PI*2/N,EVERY=2; // EVERY: كل كام ثانية ييجي الفيديو اللي بعده
 let view=null;
 try{view=saql(cv);document.documentElement.classList.add('live')}catch(e){console.warn(e.message)}
 if(view){
@@ -10,19 +10,20 @@ if(view){
  const busy=()=>document.body.classList.contains('on')||document.hidden||!visible;
  const kick=()=>{if(!frame&&!busy()){last=performance.now();frame=requestAnimationFrame(tick)}};
  const fit=()=>{const a=cv.clientWidth/Math.max(1,cv.clientHeight);dist=Math.max(6.2,1.05+5.3/Math.min(a,1.3)*1.0);lift=1.0;kick()};
+ const get=async i=>blobs[i]??=URL.createObjectURL(await(await fetch(`${CLIPS}${STAGE[i].id}.mp4`)).blob());
  async function load(i){ // الشاشة الأمامية: نحمّل المقطع ونشغّله
   front=i;const v=BY[STAGE[i].id];$('title').innerHTML=latin(v.name);$('play').setAttribute('aria-label','شغّل بالصوت: '+v.name);
   clip.pause();clip.dataset.i='';if(calm)return;
-  try{blobs[i]??=URL.createObjectURL(await(await fetch(`${CLIPS}${v.id}.mp4`)).blob());if(front!=i)return;clip.src=blobs[i];await clip.play();if(front==i){clip.dataset.i=i;kick()}}catch(e){}
+  get(mod(i+1)).catch(()=>{});try{const src=await get(i);if(front!=i)return;clip.src=src;await clip.play();if(front==i){clip.dataset.i=i;kick()}}catch(e){}
  }
  function tick(now){frame=0;if(busy()){clip.pause();return}
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!drag){yaw+=(goal-yaw)*(1-Math.exp(-dt*4.200));if(Math.abs(goal-yaw)<.0004)yaw=goal}
+  const real=Math.min(.5,(now-last)/1000),dt=Math.min(.12,real);last=now;
+  if(!drag){yaw+=(goal-yaw)*(1-Math.exp(-dt*5.500));if(Math.abs(goal-yaw)<.0004)yaw=goal}
   tilt+=(tiltTo-tilt)*(1-Math.exp(-dt*5));hop=Math.max(0,hop-dt*1.600);
   const f=mod(Math.round(-yaw/STEP));if(f!=front){if(front>=0){view.texture(front,pics[front]);hop=calm?0:1}load(f)}
   const playing=clip.dataset.i===String(front)&&!clip.paused&&clip.readyState>1;
   if(playing)try{view.texture(front,clip,true)}catch(e){clip.dataset.i=''}
-  if(!calm&&!drag&&yaw==goal&&!wait){rest+=dt;if(rest>5){rest=0;goal-=STEP}}
+  if(!calm&&!drag&&!wait){rest+=real;if(rest>=EVERY){rest%=EVERY;goal-=STEP}}
   const groups=[{id:'t_floor'},{id:'t_base'},{id:'t_top'},{id:'t_ring',yaw},{id:'t_dots',yaw},{id:'z',yaw:tilt*.9,not:'z_dot'},{id:'z_dot',yaw:tilt*.9,at:[0,Math.sin(hop*Math.PI)*.34,0]}];
   for(let i=0;i<N;i++){const a=i*STEP+yaw;groups.push({id:'p',at:[R*Math.sin(a),.16,R*Math.cos(a)],yaw:a,size:SIZE,tex:i})}
   view.draw({pitch:.2,yaw:tilt*.25,distance:dist,target:[0,lift,0],groups,reach:2.9,maxDpr:innerWidth<700?2:1.75});
