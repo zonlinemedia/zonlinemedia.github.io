@@ -107,8 +107,8 @@ h1{font-size:clamp(42px,5.3vw,76px);line-height:1.22}
 .how li::before{content:"";position:absolute;top:10px;inset-inline:0;height:6px;background:var(--green)}
 .how li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:26px;height:26px;border-radius:50%;background:var(--lime)}
 .how p{margin-top:8px;color:#c9ddd5;max-width:36ch}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;margin-top:64px;padding-top:36px;border-top:1px solid #35504a}
-.demo p{color:#c9ddd5;margin-top:6px;max-width:60ch}
+.work{background:var(--ink);color:#fff;padding-block:clamp(60px,7.5vw,112px)}.work .sub{color:#c9ddd5;margin-top:10px;max-width:60ch}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(20px,3vw,44px);margin-top:40px}.apps article{display:flex;flex-direction:column;align-items:flex-start}.apps .pic{display:block;width:100%;border-radius:22px;overflow:hidden;background:var(--deep)}.apps img{display:block;width:100%;height:auto;transition:transform .3s}.apps .pic:hover img{transform:scale(1.02)}.apps h3{font-size:clamp(23px,2.1vw,29px);margin-top:20px}.apps p{color:#c9ddd5;margin:6px 0 18px;max-width:52ch}.apps .btn{margin-top:auto}
 
 /* الأسئلة */
 .faq{padding-block:clamp(60px,7.5vw,112px)}
@@ -135,7 +135,7 @@ body.has footer{padding-bottom:130px}
 header nav{display:none}header .btn{margin-inline-start:auto}
 .hero>.in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:26px}.stage{min-height:0;height:min(92vw,470px);margin-inline:calc(var(--gut)*-1)}
 .cta{margin-top:20px}.play{bottom:8px}
-.ask .in,.top2,.shelf,.faq .in,.end,.demo{grid-template-columns:minmax(0,1fr)}
+.ask .in,.top2,.shelf,.faq .in,.end,.apps{grid-template-columns:minmax(0,1fr)}
 .wide,.slim{grid-column:1/-1}
 .show{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}.show div{padding:16px}
 .how ol{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}
@@ -145,7 +145,7 @@ body{font-size:16.5px}header .in{min-height:66px}.logo svg{height:50px}header .b
 h1{font-size:clamp(38px,11.4vw,52px)}.hero>.in{padding-top:18px}.hero .what{margin-top:10px}
 .cta .btn{flex:1 1 100%}.run ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.run li{padding-block:14px 16px}.run b{font-size:17px}
 .wide{padding-inline-end:clamp(24px,2.8vw,42px)!important}.wide img{position:static;transform:none;width:min(80%,280px);margin:-20px auto -8px;order:-1}.slim img{order:-1}
-.bento article{border-radius:28px}.bento .btn,.fix .btn,.demo .btn,.call .btn{width:100%}.call{align-items:stretch}
+.bento article{border-radius:28px}.bento .btn,.fix .btn,.apps .btn,.call .btn{width:100%}.call{align-items:stretch}
 .svc{grid-template-columns:minmax(0,1fr)}
 .cats{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none;scroll-padding-inline:var(--gut)}.cats button{flex:0 0 122px;scroll-snap-align:start}
 .show{grid-template-columns:minmax(0,1fr)}.show canvas,.show>img{width:min(100%,280px);margin-inline:auto}.show div{padding:0 22px 22px}
