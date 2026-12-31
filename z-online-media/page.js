@@ -4,18 +4,18 @@ const ALL=CATS.flatMap(([t,k,l,c])=>l.map(([id,name,line,yt])=>({id,name,line,yt
 const PLAY='<svg viewBox="0 0 24 24"><path class="f" d="M7 4.500v15l12.500-7.500z"/></svg>';
 const latin=s=>s.replace(/[A-Za-z0-9][\w'%-]*( [\w'-]+)*/g,'<bdi>$&</bdi>');
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-let list=[],openAt=()=>{};
+let openAt=()=>{};
 {
-/* المعرض */
-const TABS=[['مختارات','picks',PICKS.map(i=>BY[i])],...CATS.map(([t,k,l])=>[t,k,l.map(v=>BY[v[0]])]),['الكل','all',ALL]];
-$('tabs').innerHTML=TABS.map(([t,k,l])=>`<button id="tab-${k}" data-k="${k}">${t}<small>${l.length}</small></button>`).join('');
-const show=k=>{const t=TABS.find(x=>x[1]==k);list=t[2];
-  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.k==k);
-  $('note').innerHTML=k=='services'?'إعلانات لخدمات شركتنا الأم <bdi>Zonline Systems</bdi>، والمشاهد توضيحية.':k=='stories'?'مختارات من قناتنا «كلمات لها معاني».':k=='docs'?'من قناتنا «ما لم يحكى من التاريخ». أربعة منهم بيشتغلوا من يوتيوب.':k=='explain'?'معلومة في حوالي دقيقة، بالرسم والصوت.':'دوس على أي فيديو تتفرج عليه بالصوت.';
-  $('grid').innerHTML=list.map(v=>`<button class="card" data-id="${v.id}" aria-label="شغّل فيديو ${v.name}"><span class="pic"><img src="${V}${v.id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${PLAY}</i></span><b>${latin(v.name)}</b><span class="line">${latin(v.line)}</span></button>`).join('')};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
-$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)openAt(c.dataset.id,list)};
-show('picks');
+/* المعرض: كل الأقسام ورا بعض */
+const FIRST=6,LISTS=Object.fromEntries(CATS.map(c=>[c[1],c[2].map(v=>BY[v[0]])]));
+const card=(v,i)=>`<button class="card" data-id="${v.id}" aria-label="شغّل فيديو ${v.name}"${i<FIRST?'':' hidden'}><span class="pic"><img src="${V}${v.id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${PLAY}</i></span><b>${latin(v.name)}</b><span class="line">${latin(v.line)}</span></button>`;
+$('tabs').innerHTML=CATS.map(([t,k,l])=>`<a href="#${k}">${t}<small>${l.length}</small></a>`).join('');
+$('grid').innerHTML=CATS.map(([t,k,l,c,note])=>{const n=LISTS[k].length;
+  return `<section class="cat" id="${k}" aria-labelledby="h-${k}"><div class="head"><div><h3 id="h-${k}">${t}</h3><p>${latin(note)}</p></div>${n>FIRST?`<button class="more" id="more-${k}" aria-expanded="false">شوف الـ${n} كلهم</button>`:''}</div><div class="row">${LISTS[k].map(card).join('')}${n<FIRST?`<a class="you" target="_blank" rel="noopener" href="${wa('أهلًا Z Online Media، عايز فيديو شرح')}"><b>عندك فكرة محتاجة شرح؟</b><span>ابعتهالنا على واتساب ونحوّلها لفيديو.</span></a>`:''}</div></section>`}).join('');
+$('grid').onclick=e=>{const c=e.target.closest('.card'),m=e.target.closest('.more');
+  if(c)openAt(c.dataset.id,LISTS[c.closest('.cat').id]);
+  if(m){const s=m.closest('.cat'),open=m.getAttribute('aria-expanded')=='false';m.setAttribute('aria-expanded',open);
+    [...s.querySelectorAll('.card')].forEach((x,i)=>x.hidden=!open&&i>=FIRST);m.textContent=open?'اعرض أقل':`شوف الـ${LISTS[s.id].length} كلهم`}};
 if(matchMedia('(hover:hover)').matches&&!calm){ // معاينة صامتة لما الماوس يقف على الكارت
   let hot=null;const off=()=>{hot?.querySelector('video')?.remove();hot=null};
   $('grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c==hot)return;off();if(!c)return;hot=c;if(BY[c.dataset.id].yt)return;
