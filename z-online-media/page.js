@@ -15,7 +15,7 @@ $('grid').innerHTML=CATS.map(([t,k,l,c,note])=>{const n=LISTS[k].length;
 $('grid').onclick=e=>{const c=e.target.closest('.card'),m=e.target.closest('.more');
   if(c)openAt(c.dataset.id,LISTS[c.closest('.cat').id]);
   if(m){const s=m.closest('.cat'),open=m.getAttribute('aria-expanded')=='false';m.setAttribute('aria-expanded',open);
-    [...s.querySelectorAll('.card')].forEach((x,i)=>x.hidden=!open&&i>=FIRST);m.textContent=open?'اعرض أقل':`شوف الـ${LISTS[s.id].length} كلهم`}};
+    [...s.querySelectorAll('.card')].forEach((x,i)=>x.hidden=!open&&i>=FIRST);m.textContent=open?'اعرض أقل':`شوف الـ${LISTS[s.id].length} كلهم`;if(!open)m.scrollIntoView({block:'center',behavior:'instant'})}};
 if(matchMedia('(hover:hover)').matches&&!calm){ // معاينة صامتة لما الماوس يقف على الكارت
   let hot=null;const off=()=>{hot?.querySelector('video')?.remove();hot=null};
   $('grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c==hot)return;off();if(!c)return;hot=c;if(BY[c.dataset.id].yt)return;

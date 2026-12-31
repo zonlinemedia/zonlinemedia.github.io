@@ -56,4 +56,4 @@ const CATS=[
   ['svc-story-1','ستوري: بكام؟','اتسألت كام مرة النهارده؟'],
   ['svc-story-2','ستوري: محتاج سيستم؟','تلات علامات'],
   ['svc-story-3','ستوري: ربط البرامج','اكتب الأوردر مرة واحدة']],'إعلانات Z Online Systems','إعلانات لخدمات Z Online Systems، والمشاهد توضيحية.']];
-const HOOKS=['samsung-25w','bank-profit','spacebuds-z','svc-employee','zr-5600','k-zaman-bab','spacebuds-lite'];
+const HOOKS=['samsung-25w','bank-profit','spacebuds-z','svc-employee','k-zaman-bab'];
