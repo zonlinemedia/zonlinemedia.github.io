@@ -1,56 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- الصفحة نفسها بقت في /index.html (العنوان القصير). الملف ده بيحوّل العنوان القديم بس. أي تعديل في HTML يبقى هناك. -->
 <title>Z Online Media</title>
-<meta name="claude:search" content="Arabic video portfolio website for Z Online Media, a maker of short vertical ads and explainers. A 3D turntable of phone screens spins around the yellow and black Z logo and plays clips; visitors browse 46 videos in six sections, watch them full screen with sound like reels, and order one over WhatsApp. Bold yellow, black and white.">
-<meta name="description" content="إعلانات فيديو للمنتجات، وفيديوهات شرح، ومحتوى صفحات. اتفرج على 46 فيديو من شغلنا بالصوت.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffc21a">
-<meta property="og:title" content="Z Online Media"><meta property="og:description" content="إعلانات فيديو للمنتجات، وفيديوهات شرح، ومحتوى صفحات. 46 فيديو من شغلنا."><meta property="og:type" content="website"><meta property="og:image" content="https://zonlinemedia.github.io/z-online-media/share.jpg"><meta property="og:url" content="https://zonlinemedia.github.io/z-online-media/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://zonlinemedia.github.io/z-online-media/">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="style.css?4">
-</head><body>
-<a class="btn skip" href="#work">روح للفيديوهات</a>
-<header><div class="in">
- <a class="logo" href="#top"><img src="logo.svg" alt="Z Online Media" width="836" height="288"></a>
- <nav aria-label="الصفحة"><a href="#work">الفيديوهات</a><a href="#inside">جوه الفيديو</a><a href="#channels">قنواتنا</a></nav>
- <a class="btn wa" href="#order">اطلب فيديو</a>
-</div></header>
-<main id="top">
-<section class="hero"><div class="in">
- <div class="say"><h1>بنعمل إعلانات فيديو لمنتجك</h1>
-  <p>وفيديوهات شرح ومحتوى لصفحتك. لفّ المسرح، ودوس على أي شاشة تتفرج عليها بالصوت.</p>
-  <div class="cta"><a class="btn ink" href="#work">شوف الـ46 فيديو</a><a class="go wa" href="#order">كلمنا واتساب</a></div></div>
- <div class="stage"><img src="generated/hero.png" alt="حرف Z من لوجو Z Online Media مجسّم، وحواليه شاشات عليها فيديوهات من شغلنا" width="1300" height="1200">
-  <canvas id="stage" tabindex="0" role="img" aria-label="مسرح بيلف وعليه 8 فيديوهات. السهمين يلفّوه، و Enter يشغّل اللي قدام."></canvas>
-  <div class="now"><button id="prev" aria-label="الفيديو اللي قبله"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="play"><svg viewBox="0 0 24 24"><path class="f" d="M7 4.500v15l12.500-7.500z"/></svg><span id="title"></span></button><button id="next" aria-label="الفيديو اللي بعده"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
-</div></section>
-<section id="work" class="work"><div class="in"><h2>اتفرج على شغلنا</h2>
- <nav id="tabs" aria-label="أقسام الفيديوهات"></nav><div id="grid"></div></div></section>
-<section class="hooks"><div class="in"><div><h2>أول جملة هي اللي بتوقّف الناس</h2><p>دي بدايات حقيقية من فيديوهاتنا. دوس على أي جملة وكمّل الفيديو.</p></div>
- <div id="hooks"></div><button id="peek" aria-label="شغّل الفيديو"><video muted loop playsinline preload="none"></video></button></div></section>
-<section id="inside" class="inside"><div class="in"><h2>كل فيديو فيه إيه؟</h2><ul>
- <li><img src="generated/clap.png" alt="" width="560" height="560" loading="lazy"><h3>فكرة تخطف في أول ثانيتين</h3><p>لكل منتج بداية مختلفة طالعة من المنتج نفسه.</p></li>
- <li><img src="generated/mic.png" alt="" width="560" height="560" loading="lazy"><h3>كلام بالعامية المصرية</h3><p>جمل قصيرة وواضحة، والمميزات المهمة بس.</p></li>
- <li><img src="generated/speaker.png" alt="" width="560" height="560" loading="lazy"><h3>موسيقى ومؤثرات</h3><p>متظبطة على حركة المنتج والكلام.</p></li>
- <li><img src="generated/phone.png" alt="" width="560" height="560" loading="lazy"><h3>مقاس الموبايل</h3><p>بالطول للريلز والتيك توك والستوري. الإعلان من 8 لـ 32 ثانية، والشرح حوالي دقيقة.</p></li></ul></div></section>
-<section id="channels" class="channels"><div class="in"><h2>قنوات من إنتاجنا</h2><div class="three">
- <article class="words"><img src="../v/k-el-shagar.jpg" alt="" loading="lazy" width="720" height="1280"><div><h3>كلمات لها معاني</h3><p>حِكَم وحكايات قصيرة بالرسم والصوت.</p></div><p class="links"><a href="https://www.youtube.com/channel/UC1Jyn9cYf0irStz8mspetNQ" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@kalemat.laha.maany" target="_blank" rel="noopener">تيك توك</a><a href="https://www.facebook.com/profile.php?id=61594486493913" target="_blank" rel="noopener">فيسبوك</a></p></article>
- <article class="hist"><img src="../v/doc-kuwait-1990.jpg" alt="" loading="lazy" width="720" height="1280"><div><h3>ما لم يحكى من التاريخ</h3><p>حكايات وشخصيات من التاريخ، في وثائقيات قصيرة.</p></div><p class="links"><a href="https://www.youtube.com/channel/UCLBJ9rfsNliCFzHpqkE_wrg" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@malamyuhka0" target="_blank" rel="noopener">تيك توك</a><a href="https://www.facebook.com/profile.php?id=61593987523757" target="_blank" rel="noopener">فيسبوك</a></p></article>
- <article class="sys"><img src="../z-online-systems/brand/icon.png" alt="" loading="lazy" width="84" height="84"><div><h3><bdi>Z Online Systems</bdi></h3><p>أنظمة وخدمات رقمية للشركات والمحلات.</p></div><p class="links"><a href="https://www.youtube.com/channel/UCqUvDfC43yn_Pu6H4kIo0lw" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@zonlinesystems" target="_blank" rel="noopener">تيك توك</a><a href="https://www.facebook.com/122120249415293590" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.instagram.com/zonlinesystems/" target="_blank" rel="noopener">إنستجرام</a><a href="../z-online-systems/">الموقع</a></p></article></div></div></section>
-<section id="order" class="order"><div class="in"><div><h2>عايز فيديو لمنتجك؟</h2><p>اختار النوع واكتب اسم المنتج، والرسالة هتتكتب لوحدها. بعدها ابعتلنا صورة المنتج على الواتساب.</p></div>
- <form id="form"><fieldset><legend>نوع الفيديو</legend><div class="kinds">
-  <label><input type="radio" name="kind" id="k1" value="إعلان لمنتج" checked><span>إعلان لمنتج</span></label><label><input type="radio" name="kind" id="k2" value="إعلان لخدمة"><span>إعلان لخدمة</span></label><label><input type="radio" name="kind" id="k3" value="فيديو شرح"><span>فيديو شرح</span></label><label><input type="radio" name="kind" id="k4" value="محتوى لصفحة"><span>محتوى لصفحة</span></label></div></fieldset>
-  <label class="name" for="what">اسم المنتج أو الفكرة<input id="what" type="text" maxlength="90" autocomplete="off"></label>
-  <a class="btn ink" id="send" target="_blank" rel="noopener">ابعت على واتساب</a><p class="num">أو كلمنا على <bdi dir="ltr" id="num"></bdi></p></form></div></section>
-</main>
-<footer><div class="in"><img src="logo-dark.svg" alt="Z Online Media" width="836" height="288" loading="lazy"><p><a href="https://www.facebook.com/1575473198979110" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></p><p>الشركة الأم: <a href="../z-online-systems/"><bdi>Z Online Systems</bdi></a></p></div></footer>
-<div id="view" role="dialog" aria-modal="true" aria-label="مشاهدة الفيديو" hidden><div id="reel" tabindex="-1"></div>
- <aside><p id="vcat"></p><h2 id="vname"></h2><p id="vline"></p><a class="btn" id="vask" target="_blank" rel="noopener">عايز فيديو زي ده</a></aside>
- <button class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
- <button class="rnd" id="mute" aria-label="كتم الصوت"><svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path class="s1" d="M17 8.500a5 5 0 0 1 0 7"/><path class="s0" d="M17 9l5 6M22 9l-5 6"/></svg></button>
- <button class="rnd" id="up" aria-label="الفيديو السابق"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
- <button class="rnd" id="down" aria-label="الفيديو التالي"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
- <button class="btn" id="tap" hidden>شغّل الصوت</button></div>
-<script src="data.js?4"></script><script src="page.js?4"></script>
-<script src="generated/stage.js"></script><script src="generated/scene.js"></script><script src="engine/viewer.js"></script><script src="stage-view.js"></script>
-</body></html>
+<meta name="description" content="إعلانات فيديو للمنتجات، وفيديوهات شرح، ومحتوى صفحات. اتفرج على 46 فيديو من شغلنا بالصوت."><meta property="og:title" content="Z Online Media"><meta property="og:description" content="إعلانات فيديو للمنتجات، وفيديوهات شرح، ومحتوى صفحات. 46 فيديو من شغلنا."><meta property="og:type" content="website"><meta property="og:image" content="https://zonlinemedia.github.io/z-online-media/share.jpg"><meta property="og:url" content="https://zonlinemedia.github.io/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://zonlinemedia.github.io/">
+<script>location.replace('../'+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0;url=../">
+</head><body><a href="../">Z Online Media</a></body></html>

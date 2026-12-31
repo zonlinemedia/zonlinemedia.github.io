@@ -13,7 +13,7 @@ if(view){
  async function load(i){ // الشاشة الأمامية: نحمّل المقطع ونشغّله
   front=i;const v=BY[STAGE[i].id];$('title').innerHTML=latin(v.name);$('play').setAttribute('aria-label','شغّل بالصوت: '+v.name);
   clip.pause();clip.dataset.i='';if(calm)return;
-  try{blobs[i]??=URL.createObjectURL(await(await fetch(`clips/${v.id}.mp4`)).blob());if(front!=i)return;clip.src=blobs[i];await clip.play();if(front==i){clip.dataset.i=i;kick()}}catch(e){}
+  try{blobs[i]??=URL.createObjectURL(await(await fetch(`${CLIPS}${v.id}.mp4`)).blob());if(front!=i)return;clip.src=blobs[i];await clip.play();if(front==i){clip.dataset.i=i;kick()}}catch(e){}
  }
  function tick(now){frame=0;if(busy()){clip.pause();return}
   const dt=Math.min(.05,(now-last)/1000);last=now;

@@ -19,13 +19,13 @@ $('grid').onclick=e=>{const c=e.target.closest('.card'),m=e.target.closest('.mor
 if(matchMedia('(hover:hover)').matches&&!calm){ // معاينة صامتة لما الماوس يقف على الكارت
   let hot=null;const off=()=>{hot?.querySelector('video')?.remove();hot=null};
   $('grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c==hot)return;off();if(!c)return;hot=c;if(BY[c.dataset.id].yt)return;
-    const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,src:`clips/${c.dataset.id}.mp4`});v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;c.querySelector('.pic').append(v);v.play().catch(()=>{})});
+    const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,src:`${CLIPS}${c.dataset.id}.mp4`});v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;c.querySelector('.pic').append(v);v.play().catch(()=>{})});
   $('grid').addEventListener('pointerleave',off);
 }
 /* أول جملة */
 $('hooks').innerHTML=HOOKS.map(i=>`<button data-id="${i}">${latin(BY[i].line)}</button>`).join('');
 const pv=$('peek').firstElementChild;let at=null,seen=false;
-const peek=i=>{if(at==i)return;at=i;for(const b of $('hooks').children)b.classList.toggle('on',b.dataset.id==i);pv.poster=`${V}${i}.jpg`;pv.src=`clips/${i}.mp4`;if(seen&&!calm)pv.play().catch(()=>{})};
+const peek=i=>{if(at==i)return;at=i;for(const b of $('hooks').children)b.classList.toggle('on',b.dataset.id==i);pv.poster=`${V}${i}.jpg`;pv.src=`${CLIPS}${i}.mp4`;if(seen&&!calm)pv.play().catch(()=>{})};
 const wide=matchMedia('(min-width:861px)');if(wide.matches)peek(HOOKS[0]);
 for(const ev of ['pointerover','focusin'])$('hooks').addEventListener(ev,e=>{const b=e.target.closest('button');if(b&&wide.matches)peek(b.dataset.id)});
 $('hooks').onclick=e=>{const b=e.target.closest('button');if(b)openAt(b.dataset.id,HOOKS.map(i=>BY[i]))};
